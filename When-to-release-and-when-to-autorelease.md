@@ -2,7 +2,7 @@ The general rule for when to call `-release` or `-autorelease` are simple:
 
 * You always `-autorelease`, unless you are writing `-dealloc`
 * In `-dealloc` you should always use `-release`.
-* You may -release` in `-init` if you are returning **nil**
+* You may `-release` in `-init` if you are returning **nil**
 
 > So you also `-autorelease` in `-finalize`
 
