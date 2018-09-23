@@ -13,6 +13,13 @@ all functions that deal with id/Class as types are also camel-cased.
 Functions dealing with structs and other scalars use lowercase and underscores, except if they are 
 part of a family of functions that are camel-cased.
 
+## Symbol Prefix
+
+Functions that are not Apple compatible, must not start with "NS".
+Methods that are in are Apple compatible clases but not compatible with Apple should start with an underscore.
+E.g. `[NSObject _rootClass]`.
+
+
 ## Source Name case
 
 Objective-C files are always camel-cased for historical reasons. C files are always underscore with 'hyphen' (instead of underscore), except when they contain camel-case functions (s.a.)
@@ -23,21 +30,17 @@ Apple compatible classes/protocol need to keep the "NS" prefix, but non compatib
 
 Apple structs like `NSRange` also keep the camel-case in their C files, though these are C only. Now what prefix does MulleObjC use for non-compatible C files. "mulle-objc" is unfortunately somewhat tainted by the mulle-objc-runtime already, but alas it is the logical choice.
 
+
 ## Header Name 
 
 If the header contains any "NS" prefixed stuff, the source also gets a "NS" prefix and is therefore camelCased.
 It is not possibly to discern by the header name, if it contains Objective-C code or not. This distinction is
 provided to the user with the various envelope headers (see: Header Provisioning)
 
+> There is no way to distinguish, that a C header belongs to mulle-objc-runtime, MulleObjC or MulleFoundation.
+> That is intentional because of the motility concept, that sources should be movable to another library 
+> without edits.
 
-## Symbol Prefix
-
-Functions that are not Apple compatible, must not start with "NS".
-Methods that are in are Apple compatible clases but not compatible with Apple should start with an underscore.
-E.g. `[NSObject _rootClass]`.
-
-
-## Header Naming
 
 What would be great to provide for C is:
 
