@@ -3,7 +3,7 @@ MulleObjC is the point where we move from the C compiler to the Objective-C comp
 
 ## Symbol Naming
 
-Classes, protocols etc. are the usual mix of lower-camel-case (e.g. `retainCount`) and upper-camel-case (e.g. NSObject).
+Classes, protocols etc. are the usual mix of lower-camel-case (e.g. `retainCount`) and upper-camel-case (e.g. `NSObject`).
 
 The Apple ObjC Functions are written in upper-camel-case like `NSExtraRefCount`. Picking up on this, 
 alls functions that deal with id/Class as types are also camel-cased.
