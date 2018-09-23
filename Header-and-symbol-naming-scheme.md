@@ -19,9 +19,9 @@ So Objective-C files are always camel-cased for historical reasons. C files are 
 
 ## Source Name prefix
 
-Apple compatible classes/protocol need to keep the `NS` prefix, but non compatible classes should not use the `NS` prefix to keep them distinct. That where the 'MulleObjC' prefix comes into play.
+Apple compatible classes/protocol need to keep the "NS" prefix, but non compatible classes should not use the "NS" prefix to keep them distinct. That where the "MulleObjC" prefix comes into play.
 
-Apple structs like `NSRange` also keep the camel-case in their C files, though these are C only. Now what prefix does MulleObjC use for non-compatible C files. `mulle-objc` is unfortunately somewhat tainted by the mulle-objc-runtime already, but alas it is the logical choice.
+Apple structs like `NSRange` also keep the camel-case in their C files, though these are C only. Now what prefix does MulleObjC use for non-compatible C files. "mulle-objc" is unfortunately somewhat tainted by the mulle-objc-runtime already, but alas it is the logical choice.
 
 
 ## Header Naming
