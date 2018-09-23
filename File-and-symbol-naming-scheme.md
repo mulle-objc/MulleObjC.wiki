@@ -1,7 +1,7 @@
 MulleObjC is the point where we move from the C compiler to the Objective-C compiler, coming up from mulle-objc-runtime. But there are C functions, that can be callable from C only, which we like to expose. These functions may be callable without the Objective-C runtime properly setup (like NSRange inline functions).
 
 
-## Symbol Naming
+## Symbol Name
 
 Classes, protocols etc. are the usual mix of lower-camel-case (e.g. `retainCount`) and upper-camel-case (e.g. `NSObject`).
 
