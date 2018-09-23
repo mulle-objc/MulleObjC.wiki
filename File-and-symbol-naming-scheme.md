@@ -33,6 +33,11 @@ Apple structs like `NSRange` also keep the camel-case in their C files, though t
 
 ## Header
 
+### Scope
+
+Private headers have a "-private.h" suffix. They **must** not contain any `#include` or `#import` statements.
+Instead, if not obvious, explain in the header file, which other headers are required.
+
 ### Name 
 
 If the header contains any "NS" prefixed stuff, the source also gets a "NS" prefix and is therefore camelCased.
