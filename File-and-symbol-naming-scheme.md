@@ -42,7 +42,9 @@ Instead, if not obvious, explain in the header file, which other headers are req
 
 If the header contains any "NS" prefixed stuff, the source also gets a "NS" prefix and is therefore camelCased.
 It is not possibly to discern by the header name, if it contains Objective-C code or not. This distinction is
-provided to the user with the various envelope headers (see: Header Provisioning)
+provided to the user with the various envelope headers (see: Header Provisioning).
+
+If that header did not historically exist in the Apple Foundation, it gets a "_NS" prefix.
 
 > There is no way to distinguish, that a C header belongs to mulle-objc-runtime, MulleObjC or MulleFoundation.
 > That is intentional because of the motility concept, that sources should be movable to another library 
