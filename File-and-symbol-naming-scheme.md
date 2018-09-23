@@ -23,6 +23,10 @@ Apple compatible classes/protocol need to keep the "NS" prefix, but non compatib
 
 Apple structs like `NSRange` also keep the camel-case in their C files, though these are C only. Now what prefix does MulleObjC use for non-compatible C files. "mulle-objc" is unfortunately somewhat tainted by the mulle-objc-runtime already, but alas it is the logical choice.
 
+## Header Name 
+
+If the header contains any "NS" prefixed stuff, the source also gets a "NS" prefix and is therefore camelCased.
+
 ## Symbol Prefix
 
 Functions that are not Apple compatible, must not start with "NS".
