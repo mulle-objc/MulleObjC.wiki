@@ -26,6 +26,9 @@ Apple structs like `NSRange` also keep the camel-case in their C files, though t
 ## Header Name 
 
 If the header contains any "NS" prefixed stuff, the source also gets a "NS" prefix and is therefore camelCased.
+It is not possibly to discern by the header name, if it contains Objective-C code or not. This distinction is
+provided to the user with the various envelope headers (see: Header Provisioning)
+
 
 ## Symbol Prefix
 
