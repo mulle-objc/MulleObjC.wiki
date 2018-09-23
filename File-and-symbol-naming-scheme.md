@@ -47,7 +47,7 @@ But that doesn't work at the moment, though work has started with `<mulle-objc-r
 Header                  | Description
 ------------------------|--------------------------------------------------------------------------
 `include.h`             | All C libraries MulleObjC depends on and that must be exposed upwards
-`MulleObjC.h            | Combines `include.h` with all public headers for Objective-C only
+`MulleObjC.h`           | Combines `include.h` with all public headers for Objective-C only
 `mulle-objc-minimal.h`  | Does not include `include.h` all C headers with minimal runtime tie in
 `mulle-objc.h`          | Combines `include.h` with all C headers 
 
