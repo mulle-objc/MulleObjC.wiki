@@ -39,17 +39,18 @@ What would be great to provide for C is:
 
 What would be great to provide for ObjC is a set of headers, that do not include the full runtime headers and dependents. Because of their pollution of the namespace, downstream sources are getting too many implicit definitions and dependencies (e.g. mulle-buffer could be exchanged in the future for something else).
 
-But that doesn't work at the moment, though work has started with `<mulle-objc-runtime/mulle-objc-runtime-minimal.h>
+But that doesn't work at the moment, though work has started with `<mulle-objc-runtime/mulle-objc-runtime-minimal.h>`.
 
 
 ## Header Provisioning
 
-Header                  | Description
+Header                  | Provides
 ------------------------|--------------------------------------------------------------------------
-`include.h`             | All C libraries MulleObjC depends on and that must be exposed upwards
-`MulleObjC.h`           | Combines `include.h` with all public headers for Objective-C only
-`mulle-objc-minimal.h`  | Does not include `include.h` all C headers with minimal runtime tie in
-`mulle-objc.h`          | Combines `include.h` with all C headers 
+`include.h`             | All C libraries that MulleObjC depends on and that must be exposed upwards
+`MulleObjC.h`           | `include.h` with all public headers. For Objective-C consumption only.
+`mulle-objc-minimal.h`  | All C headers with minimal runtime tie-in. Does not include `include.h`.
+`mulle-objc.h`          | `include.h` with all C headers. For C consumption with runtime link. 
+
 
 ## ifdef double inclusion shield
 
