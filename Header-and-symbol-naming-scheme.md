@@ -1,11 +1,12 @@
-MulleObjC is the point where we move from C to Objective-C in terms of compiler support. But there are C functions, that could be callable from C only. So it is two-facing in more than only the inclusion part.
+MulleObjC is the point where we move from the C compiler to the Objective-C compiler, coming up from mulle-objc-runtime. But there are C functions, that can be callable from C only. So it is two-facing in more than only the inclusion part.
 
 ## Symbol Naming
 
 The Apple ObjC Functions are written in camel-case like `NSExtraRefCount`. Picking up on this, 
 functions that deal with id/Class as types are also camel-cased.
 
-The mulle-objc-runtime doesn't really deal with id/Class, that's part of MulleObjC. 
+> The mulle-objc-runtime doesn't really deal with id/Class, that's part of MulleObjC. 
+
 Functions dealing with structs and other scalars use lowercase and underscores, except if they are 
 part of a family of functions that need to be camel-cased.
 
@@ -15,11 +16,9 @@ So Objective-C is always camel-cased for historical reasons. C files are always 
 
 ## Source Name prefix
 
-It gets more complicated with the prefix. Apple compatible classes/protocol need to keep the `NS` prefix, but non compatible classes should not use the `NS` prefix to make them distinct. That where the 'MulleObjC' prefix comes into play.
+Apple compatible classes/protocol need to keep the `NS` prefix, but non compatible classes should not use the `NS` prefix to make them distinct. That where the 'MulleObjC' prefix comes into play.
 
 Apple structs like `NSRange` also keep the camel-case in their C files, though these are C only. Now what prefix does MulleObjC use for non-compatible C files. `mulle-objc` is unfortunately somewhat tainted by the mulle-objc-runtime already, but alas it is the logical choice.
-
-
 
 
 ## Header Naming
