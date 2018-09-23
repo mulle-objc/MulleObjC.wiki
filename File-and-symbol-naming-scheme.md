@@ -15,7 +15,7 @@ part of a family of functions that are camel-cased.
 
 ## Source Name case
 
-So Objective-C files are always camel-cased for historical reasons. C files are always underscore with 'hyphen' (instead of underscore), except when they contain camel-case functions (s.a.)
+Objective-C files are always camel-cased for historical reasons. C files are always underscore with 'hyphen' (instead of underscore), except when they contain camel-case functions (s.a.)
 
 ## Source Name prefix
 
