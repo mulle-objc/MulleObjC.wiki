@@ -49,7 +49,7 @@ Header                  | Provides
 `include.h`             | All C libraries that MulleObjC depends on and that must be exposed upwards
 `MulleObjC.h`           | `include.h` with all public headers. For Objective-C consumption only.
 `mulle-objc-minimal.h`  | All C headers with minimal MulleObjC/mulle-objc-runtime tie-in. Does not include `include.h`.
-`mulle-objc.h`          | `include.h` with all C headers. For C consumption that requires with MulleObjC. 
+`mulle-objc.h`          | `include.h` with all C headers. For C consumption that requires the runtime. 
 
 `mulle-objc-minimal.h` is for use with C code, that wants to pick some C only feature (like NSRange) but doesn't
 want to link with the Objective-C runtime. Also maybe there is no Objective-C compiler available.
