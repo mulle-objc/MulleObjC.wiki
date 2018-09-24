@@ -6,3 +6,4 @@
 * [Creating a protocol class and inheriting methods from it](Creating-a-protocol-class-and-inheriting-methods-from-it)
 * [NSDebugEnabled is missing](NSDebugEnabled-is-missing)
 * [Warnings about -copyWithZone: missing](https://github.com/mulle-objc/mulle-objc-runtime/wiki/Warnings-about--copyWithZone:-missing)
+* [File and symbnol naming scheme](File-and-symbol-naming-scheme)
