@@ -33,10 +33,10 @@ Apple structs like `NSRange` also keep the camel-case in their C files, though t
 
 ## Header
 
-### Scope
+### Private
 
-Private headers have a "-private.h" suffix. They **must** not contain any `#include` or `#import` statements.
-Instead, if not obvious, explain in the header file, which other headers are required.
+Private headers have a "-private.h" suffix. They are placed in the same directory as the non-private files. Therefore it is safe for them to include "related" files. This is different to the old ways, where private 
+header couldn't include or import anything.
 
 ### Name 
 
