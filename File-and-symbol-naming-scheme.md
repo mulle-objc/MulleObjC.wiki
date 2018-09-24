@@ -68,10 +68,10 @@ But that doesn't work at the moment, though work has started with `<mulle-objc-r
 
 Header         | Provides
 ---------------|--------------------------------------------------------------------------
-`include.h`    | All C libraries that MulleObjC depends on and that must be exposed upwards
+`include.h`    | All C libraries that MulleObjC C files depend on and that must be exposed upwards. This will not include `<mulle-objc-runtime/mulle-objc-runtime.h>`. For reasons see [Why is ...](Why-is-mulle-objc-runtime-not-in-C-include.h-%3F)  
 `MulleObjC.h`  | `include.h` with all public headers. For Objective-C consumption only.
-`minimal.h`    | All C headers with minimal MulleObjC/mulle-objc-runtime tie-in. Does not include `include.h`.
-`mulle-objc.h` | `include.h` with all C headers. For C consumption that requires the runtime. 
+`minimal.h`    | All C headers with minimal MulleObjC/mulle-objc-runtime tie-in. Includes `include.h`.
+`mulle-objc.h` | `include.h` with all MulleObjC C compatible headers. For C consumption that requires the runtime. Will include `<mulle-objc-runtime/mulle-objc-runtime.h>`.
 
 `minimal.h` is for use with C code, that wants to pick some C only feature (like NSRange) but doesn't
 want to link with the Objective-C runtime. Also maybe there is no Objective-C compiler available.
