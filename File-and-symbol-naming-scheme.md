@@ -1,6 +1,7 @@
 MulleObjC is the point where we move from the C compiler to the Objective-C compiler, coming up from mulle-objc-runtime. But there are C functions, that can be callable from C only, which we like to expose. These functions may be callable without the Objective-C runtime properly setup (like NSRange inline functions).
 
 ## Symbol
+
 ### Name
 
 Classes, protocols etc. are the usual mix of lower-camel-case (e.g. `retainCount`) and upper-camel-case (e.g. `NSObject`).
@@ -35,8 +36,10 @@ Apple structs like `NSRange` also keep the camel-case in their C files, though t
 
 ### Private
 
-Private headers have a "-private.h" suffix. They are placed in the same directory as the non-private files. Therefore it is safe for them to include "related" files. This is different to the old ways, where private 
-header couldn't include or import anything.
+Private headers have a "-private.h" suffix. They can only include other private files. This is so, that private
+headers do not accidentally circumvent the proper "mulle-objc-runtime" inclusion path. Also private files are
+placed in a separate folder, so inclusion of other project files is tricky anyway.
+
 
 ### Name 
 
@@ -63,12 +66,12 @@ But that doesn't work at the moment, though work has started with `<mulle-objc-r
 
 ## Header Provisioning
 
-Header                  | Provides
-------------------------|--------------------------------------------------------------------------
-`include.h`             | All C libraries that MulleObjC depends on and that must be exposed upwards
-`MulleObjC.h`           | `include.h` with all public headers. For Objective-C consumption only.
-`minimal.h`              | All C headers with minimal MulleObjC/mulle-objc-runtime tie-in. Does not include `include.h`.
-`mulle-objc.h`          | `include.h` with all C headers. For C consumption that requires the runtime. 
+Header         | Provides
+---------------|--------------------------------------------------------------------------
+`include.h`    | All C libraries that MulleObjC depends on and that must be exposed upwards
+`MulleObjC.h`  | `include.h` with all public headers. For Objective-C consumption only.
+`minimal.h`    | All C headers with minimal MulleObjC/mulle-objc-runtime tie-in. Does not include `include.h`.
+`mulle-objc.h` | `include.h` with all C headers. For C consumption that requires the runtime. 
 
 `minimal.h` is for use with C code, that wants to pick some C only feature (like NSRange) but doesn't
 want to link with the Objective-C runtime. Also maybe there is no Objective-C compiler available.
