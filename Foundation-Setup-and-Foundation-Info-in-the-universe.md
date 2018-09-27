@@ -12,4 +12,11 @@ This space is used to store a `struct _mulle_objc_universefoundationinfo` that i
 * set the NSAutoreleasePool class 
 * maintain some information about threads
 
+## `struct _mulle_objc_universeconfiguration`
+
+MulleObjC uses a function `mulle_objc_universe_configure` to configure the universe and the foundationinfo contained in the universe. A `struct _mulle_objc_universeconfiguration` contains all the necessary 
+information for that and gets this information passed during the bang.
+
+So the startup routine `__register_mulle_objc_universe` calls `_mulle_objc_universe_bang` which will then call `mulle_objc_universe_configure` with the default configuration gotten from `mulle_objc_global_get_default_universeconfiguration`.
+
 
