@@ -7,3 +7,4 @@
 * [NSDebugEnabled is missing](NSDebugEnabled-is-missing)
 * [Warnings about -copyWithZone: missing](https://github.com/mulle-objc/mulle-objc-runtime/wiki/Warnings-about--copyWithZone:-missing)
 * [File and symbol naming scheme](File-and-symbol-naming-scheme)
+* [](Some-thoughts-about-class-variables)
